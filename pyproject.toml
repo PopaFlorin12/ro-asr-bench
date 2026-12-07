@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ro-asr-bench"
+version = "0.1.0"
+description = "Reproducible benchmark of local Whisper models on Romanian speech, clean and noisy"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.26", "soundfile>=0.12", "faster-whisper>=1.1", "huggingface-hub>=0.27"]
+
+[project.optional-dependencies]
+# CUDA 12 runtime libraries for CTranslate2, without pulling in all of PyTorch.
+cuda = ["nvidia-cublas-cu12", "nvidia-cudnn-cu12>=9,<10"]
+# Only needed once, to convert Hugging Face checkpoints to CTranslate2.
+convert = ["torch>=2.4", "transformers>=4.46,<5"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ro-asr-bench = "ro_asr_bench.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
